@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driver List Screen</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f27f0d",
+              "background-light": "#f8f7f5",
+              "background-dark": "#181411", // Keeping consistent with the user's provided snippets which used #181411
+              "surface-dark": "#27211b",
+              "surface-highlight": "#393028",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary selection:text-white">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto bg-background-light dark:bg-background-dark overflow-hidden shadow-2xl">
+<!-- Header -->
+<header class="flex items-center justify-between p-4 sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-white/5">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h2 class="text-lg font-bold leading-tight tracking-tight">Choose a Ride</h2>
+<span class="text-xs text-gray-500 dark:text-gray-400 font-medium">Home • Office</span>
+</div>
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</header>
+<!-- Map Preview -->
+<div class="relative w-full h-48 shrink-0 overflow-hidden group">
+<div class="absolute inset-0 bg-gray-200 dark:bg-gray-800 bg-center bg-cover transition-transform duration-700 group-hover:scale-105" data-alt="Map view of city streets with location pins" data-location="New York City" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBBfOmHX4JD_75dD8q_KvIoXYpwhoR52djxz6rtZbpQYFCXy40H1923PFtDSqXmRCY9AGpkXhcDluRWgwso1mZTKpiEdyAnzK5K6X2_7qLs0BltdgNorNFnKeG5E6hGy_IV83U94abZeVtxWamSwZBTtYhuWlI_AwyB2iQMaEPxUY8HIQy_w2_Oym2T1Tw_0i4qWYdJMweRuZr1pRCI1ZhNWNmtbx0oUMvGm76ZdsBFIo7AEkXeRpN0Ype_njNTO-dIFxu2zLgCFaMg");'>
+</div>
+<!-- Gradient Overlay for smooth transition -->
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background-light dark:to-background-dark"></div>
+<!-- Map Pin Overlay (Simulated) -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="size-3 bg-primary rounded-full shadow-[0_0_10px_#f27f0d] animate-pulse"></div>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col -mt-6 relative z-10 px-4">
+<!-- Filter Chips -->
+<div class="flex gap-3 pb-4 overflow-x-auto no-scrollbar pt-2">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-5 shadow-lg shadow-primary/20 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-white text-[18px]">savings</span>
+<p class="text-white text-sm font-bold leading-normal">Cheapest</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-highlight border border-white/5 px-5 hover:bg-surface-highlight/80 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-white/70 text-[18px]">bolt</span>
+<p class="text-white/70 text-sm font-medium leading-normal">Fastest</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-highlight border border-white/5 px-5 hover:bg-surface-highlight/80 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-white/70 text-[18px]">diamond</span>
+<p class="text-white/70 text-sm font-medium leading-normal">Premium</p>
+</button>
+</div>
+<!-- Driver List -->
+<div class="flex flex-col gap-4 pb-24">
+<!-- Driver Card 1 (Selected/Best) -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-dark p-4 shadow-lg border border-primary/30 transition-all hover:border-primary/60">
+<div class="absolute top-0 right-0 rounded-bl-xl bg-primary px-2 py-1">
+<p class="text-[10px] font-bold uppercase tracking-wider text-white">Best Value</p>
+</div>
+<div class="flex items-start gap-4">
+<!-- Car Image -->
+<div class="relative size-20 shrink-0 rounded-lg bg-black/20 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover" data-alt="Grey Tesla Model 3 side view" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDUef8_00_n5ulSSQC0wan0kYk006IJ2LuMo4c6O52Z4sGYTA6ZWF1_d_PkZoE8Nr1gEgb24uRui8RSMPQJQyFP-8xmg8w5eWPwAGve-IiQ2wA716ytc0yeXQiLOoXck_pPfb_ZblpEueDcxYdutZ9bpfpcsssRmkYI7rmbVYVdoNKrF6EgI3SYnJaJX2AC43BDdFZOdEQ1MH-YOvZSI_vYgtSg1O5XKXcEVTyHHrHUZMFiz44P08ZvhnkU_RDqsdZ6VudPj4LWCuu4");'></div>
+</div>
+<!-- Details -->
+<div class="flex flex-1 flex-col justify-between min-h-[5rem]">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-white text-lg font-bold leading-tight">Michael B.</h3>
+<div class="flex flex-col items-end">
+<span class="text-primary text-lg font-bold">$14.50</span>
+</div>
+</div>
+<p class="text-gray-400 text-sm font-medium mt-0.5">Tesla Model 3 • Grey</p>
+</div>
+<div class="flex items-center gap-3 mt-2">
+<div class="flex items-center gap-1 bg-white/5 rounded px-1.5 py-0.5">
+<span class="material-symbols-outlined text-yellow-400 text-[14px] fill-1">star</span>
+<span class="text-white text-xs font-bold">4.9</span>
+</div>
+<span class="text-gray-500 text-xs">•</span>
+<span class="text-gray-300 text-xs font-medium">3 mins away</span>
+</div>
+</div>
+</div>
+<button class="mt-4 flex w-full cursor-pointer items-center justify-center rounded-lg bg-primary h-10 px-4 text-white text-sm font-bold shadow-md shadow-primary/20 hover:bg-primary/90 transition-colors active:scale-[0.98]">
+                        Select Driver
+                    </button>
+</div>
+<!-- Driver Card 2 -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-dark p-4 shadow-md border border-white/5 hover:border-white/10 transition-all">
+<div class="flex items-start gap-4">
+<div class="relative size-20 shrink-0 rounded-lg bg-black/20 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover grayscale opacity-80" data-alt="White Toyota Prius side view" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDz9QqjGOpVkqGREBp27lN4PNhTSgOe31DpM0Ghp0cf6J1WGEj57ehu9iOrPATm8zeQd2rRwIvQRxWG5s1aP4gYgH8iacmTLqsl9fiqtKa1EIKK2__gOc6EhvR5btldXTYr4F2ogTxL__QxnDN0S39M2WTG2m00cTmRPlW3Lx_z9xyYNLjsbgF9yBaZ84sbEhPDOHab7KeUnuuYP7iufuEU41JK-tMgRAPiNKUmEhr3JlDzfyjgjw12apXKt5NAYAYjTqas3ZRGMlBj");'></div>
+</div>
+<div class="flex flex-1 flex-col justify-between min-h-[5rem]">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-white text-lg font-bold leading-tight">Sarah J.</h3>
+<div class="flex flex-col items-end">
+<span class="text-white text-lg font-bold">$12.20</span>
+</div>
+</div>
+<p class="text-gray-400 text-sm font-medium mt-0.5">Toyota Prius • White</p>
+</div>
+<div class="flex items-center gap-3 mt-2">
+<div class="flex items-center gap-1 bg-white/5 rounded px-1.5 py-0.5">
+<span class="material-symbols-outlined text-yellow-400 text-[14px] fill-1">star</span>
+<span class="text-white text-xs font-bold">4.8</span>
+</div>
+<span class="text-gray-500 text-xs">•</span>
+<span class="text-gray-300 text-xs font-medium">5 mins away</span>
+</div>
+</div>
+</div>
+<button class="mt-4 flex w-full cursor-pointer items-center justify-center rounded-lg bg-surface-highlight h-10 px-4 text-white text-sm font-bold hover:bg-surface-highlight/80 transition-colors active:scale-[0.98]">
+                        Select Driver
+                    </button>
+</div>
+<!-- Driver Card 3 -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-dark p-4 shadow-md border border-white/5 hover:border-white/10 transition-all">
+<div class="flex items-start gap-4">
+<div class="relative size-20 shrink-0 rounded-lg bg-black/20 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover" data-alt="Black BMW 5 Series luxury sedan" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDcvvzhfVT6npgWF8pJhrp4rtAVq5KvD1UmnrjxacsUYO1OoYf8udzoAKPCc1rxe9DteMhu7z_3LNcXBu4pDbUzyth5_AOeRnPBccKmbLP4Gryyjx4kTJ7AxWZnyPZJmGLz5G6JNtqHRTUWBzJ3nc6ZB67la3_n9ip1ixD6Vc8L_G6otJTyL-xa8Ll2j6ZHvU3fJ-hAJZEM8tqFDf_1biriMTAbxJTXd7lt_CPWH0pbtIimBHj4_u3XttdtWyTI5NiFFennsBay7lCU");'></div>
+</div>
+<div class="flex flex-1 flex-col justify-between min-h-[5rem]">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-white text-lg font-bold leading-tight">David K.</h3>
+<div class="flex flex-col items-end">
+<span class="text-white text-lg font-bold">$24.00</span>
+</div>
+</div>
+<p class="text-gray-400 text-sm font-medium mt-0.5">BMW 5 Series • Black</p>
+</div>
+<div class="flex items-center gap-3 mt-2">
+<div class="flex items-center gap-1 bg-white/5 rounded px-1.5 py-0.5">
+<span class="material-symbols-outlined text-yellow-400 text-[14px] fill-1">star</span>
+<span class="text-white text-xs font-bold">5.0</span>
+</div>
+<span class="text-gray-500 text-xs">•</span>
+<span class="text-gray-300 text-xs font-medium">8 mins away</span>
+</div>
+</div>
+</div>
+<button class="mt-4 flex w-full cursor-pointer items-center justify-center rounded-lg bg-surface-highlight h-10 px-4 text-white text-sm font-bold hover:bg-surface-highlight/80 transition-colors active:scale-[0.98]">
+                        Select Driver
+                    </button>
+</div>
+</div>
+</div>
+<!-- Floating Bottom Action -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-dark via-background-dark/95 to-transparent z-20 pointer-events-none flex justify-center max-w-md mx-auto">
+<button class="pointer-events-auto shadow-xl shadow-black/50 backdrop-blur-md flex items-center justify-center gap-2 rounded-full bg-surface-highlight/90 border border-white/10 h-12 px-6 text-white text-sm font-semibold hover:bg-surface-highlight transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+                Schedule for Later
+            </button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ride &amp; Go - Register</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF6D00", 
+                        "primary-hover": "#E65100",
+                        "background-light": "#ffffff",
+                        "background-dark": "#000000",
+                        "surface-dark": "#121212",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="flex items-center justify-between p-4 pb-2">
+<button class="flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-slate-900 dark:text-white">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-12">Ride &amp; Go</h2>
+</div>
+<div class="px-4 pt-4 pb-6 max-w-[480px] w-full mx-auto flex-1 flex flex-col">
+<h1 class="text-[32px] font-extrabold leading-tight tracking-tight text-left pb-2">
+            Create Account
+        </h1>
+<p class="text-base font-medium text-slate-500 dark:text-slate-400 pb-8 leading-normal">
+            Enter your details to join the ride.
+        </p>
+<div class="flex flex-col gap-5">
+<div class="flex flex-col gap-2">
+<label class="text-base font-semibold leading-normal">Username</label>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg focus:outline-0 focus:ring-2 focus:ring-primary border border-slate-300 dark:border-slate-800 bg-white dark:bg-surface-dark h-14 placeholder:text-slate-400 dark:placeholder:text-slate-600 p-[15px] text-base font-normal leading-normal transition-all" placeholder="Your username" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-base font-semibold leading-normal">Email or Phone Number</label>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg focus:outline-0 focus:ring-2 focus:ring-primary border border-slate-300 dark:border-slate-800 bg-white dark:bg-surface-dark h-14 placeholder:text-slate-400 dark:placeholder:text-slate-600 p-[15px] text-base font-normal leading-normal transition-all" placeholder="name@example.com" type="text" value=""/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-base font-semibold leading-normal">Password</label>
+<div class="flex w-full flex-1 items-stretch rounded-lg relative">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg focus:outline-0 focus:ring-2 focus:ring-primary border border-slate-300 dark:border-slate-800 bg-white dark:bg-surface-dark h-14 placeholder:text-slate-400 dark:placeholder:text-slate-600 p-[15px] pr-12 text-base font-normal leading-normal transition-all" placeholder="••••••••" type="password" value=""/>
+<button aria-label="Toggle password visibility" class="absolute right-0 top-0 h-full px-4 text-slate-400 hover:text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">visibility</span>
+</button>
+</div>
+</div>
+<button class="mt-4 flex w-full items-center justify-center rounded-lg bg-primary h-12 text-white text-base font-bold leading-normal hover:bg-primary-hover transition-colors shadow-md shadow-orange-500/20">
+                Create Account
+            </button>
+</div>
+<div class="relative py-8">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-slate-200 dark:border-slate-800"></div>
+</div>
+<div class="relative flex justify-center text-sm">
+<span class="bg-background-light dark:bg-background-dark px-2 text-slate-500">Or continue with</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-dark h-12 text-sm font-bold hover:bg-slate-50 dark:hover:bg-zinc-900 transition-colors">
+<span class="material-symbols-outlined text-xl">account_circle</span>
+<span>Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-dark h-12 text-sm font-bold hover:bg-slate-50 dark:hover:bg-zinc-900 transition-colors">
+<span class="material-symbols-outlined text-xl">perm_device_information</span>
+<span>Apple</span>
+</button>
+</div>
+<div class="mt-auto pt-8 text-center">
+<p class="text-sm text-slate-500 dark:text-slate-400">
+                Already a member? 
+                <a class="text-primary font-bold hover:underline" href="#">Log In</a>
+</p>
+</div>
+<div class="h-5"></div>
+</div>
+</div>
+
+</body></html>

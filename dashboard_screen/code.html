@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ride &amp; Go Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF6B00", // Vibrant Orange accent
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#000000", // Pure black
+                        "surface-dark": "#121212", // Very dark grey for cards
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-neutral-900 dark:text-white antialiased selection:bg-primary selection:text-white">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<div class="flex items-center justify-between p-5 pb-2 pt-12">
+<h2 class="text-xl font-bold leading-tight tracking-tight">Ride <span class="text-primary">&amp;</span> Go</h2>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-surface-dark border border-neutral-800 hover:bg-neutral-800 transition-colors">
+<span class="material-symbols-outlined text-neutral-200" style="font-size: 24px;">account_circle</span>
+</button>
+</div>
+<div class="px-5 py-4">
+<div class="grid grid-cols-3 gap-4">
+<button class="group flex flex-col items-center gap-2 rounded-xl bg-surface-dark border border-neutral-800 p-3 transition-transform hover:scale-105 active:scale-95">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">directions_car</span>
+</div>
+<span class="text-xs font-medium text-neutral-400 group-hover:text-white transition-colors">Go Online</span>
+</button>
+<button class="group flex flex-col items-center gap-2 rounded-xl bg-surface-dark border border-neutral-800 p-3 transition-transform hover:scale-105 active:scale-95">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-800 text-white group-hover:bg-neutral-700 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">search</span>
+</div>
+<span class="text-xs font-medium text-neutral-400 group-hover:text-white transition-colors">Find Ride</span>
+</button>
+<button class="group flex flex-col items-center gap-2 rounded-xl bg-surface-dark border border-neutral-800 p-3 transition-transform hover:scale-105 active:scale-95">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-800 text-white group-hover:bg-neutral-700 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">attach_money</span>
+</div>
+<span class="text-xs font-medium text-neutral-400 group-hover:text-white transition-colors">Earnings</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-4 px-5">
+<div class="relative w-full overflow-hidden rounded-2xl bg-surface-dark border border-neutral-800 p-6">
+<div class="relative z-10 flex flex-col gap-1">
+<div class="flex items-center gap-2 opacity-90">
+<span class="material-symbols-outlined text-sm text-primary">payments</span>
+<p class="text-sm font-medium tracking-wide text-neutral-300">Today's Earnings</p>
+</div>
+<p class="text-4xl font-bold tracking-tight text-white">$0.00</p>
+<p class="mt-2 text-xs font-medium text-neutral-500">
+                        No rides completed yet today.
+                        <br/>Go online to start earning!
+                    </p>
+</div>
+<div class="absolute -right-6 -top-6 h-32 w-32 rounded-full bg-primary/10 blur-3xl"></div>
+<div class="absolute -bottom-6 -right-6 h-24 w-24 rounded-full bg-primary/5 blur-2xl"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-2 rounded-2xl bg-surface-dark border border-neutral-800 p-5 shadow-sm">
+<div class="flex items-center gap-2 text-neutral-500">
+<span class="material-symbols-outlined" style="font-size: 20px;">local_taxi</span>
+<p class="text-sm font-medium">Total Rides</p>
+</div>
+<p class="text-2xl font-bold text-white">0</p>
+</div>
+<div class="flex flex-col gap-2 rounded-2xl bg-surface-dark border border-neutral-800 p-5 shadow-sm">
+<div class="flex items-center gap-2 text-neutral-500">
+<span class="material-symbols-outlined" style="font-size: 20px;">schedule</span>
+<p class="text-sm font-medium">Hours Online</p>
+</div>
+<p class="text-2xl font-bold text-white">0h</p>
+</div>
+</div>
+</div>
+<div class="px-5 py-6">
+<button class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white h-14 px-5 text-base font-bold text-black shadow-lg shadow-white/5 transition-all hover:bg-neutral-200 active:scale-[0.98]">
+<span class="material-symbols-outlined">near_me</span>
+<span>Find a Ride Now</span>
+</button>
+</div>
+<div class="flex flex-col gap-4 px-5">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold leading-tight text-white">Recent Activity</h3>
+<button class="text-xs font-medium text-primary hover:text-orange-400">View All</button>
+</div>
+<div class="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-neutral-800 bg-surface-dark/50 py-10 text-center">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-800">
+<span class="material-symbols-outlined text-neutral-500" style="font-size: 24px;">history</span>
+</div>
+<div class="space-y-1">
+<p class="text-sm font-medium text-white">No recent activity</p>
+<p class="text-xs text-neutral-500">Your trip history will appear here once you start riding.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 right-0 z-50 border-t border-neutral-900 bg-background-dark/95 backdrop-blur-md pb-6 pt-2">
+<div class="grid grid-cols-4 px-2">
+<button class="flex flex-col items-center justify-center gap-1 rounded-lg p-2 text-primary">
+<span class="material-symbols-outlined filled" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 rounded-lg p-2 text-neutral-500 hover:text-neutral-300">
+<span class="material-symbols-outlined">map</span>
+<span class="text-[10px] font-medium">Map</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 rounded-lg p-2 text-neutral-500 hover:text-neutral-300">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-[10px] font-medium">Activity</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 rounded-lg p-2 text-neutral-500 hover:text-neutral-300">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</div>
+</div>
+
+</body></html>
